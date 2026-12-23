@@ -1,0 +1,10 @@
+# dns_failover.yaml - primary and secondary failover records
+Primary:
+  Type: AWS::Route53::RecordSet
+  Properties: {HostedZoneId: !Ref Zone, Name: api.example.com, Type: CNAME, TTL: '60',
+    SetIdentifier: east, Failover: PRIMARY, HealthCheckId: !Ref EastCheck,
+    ResourceRecords: [east.example.com]}
+Secondary:
+  Type: AWS::Route53::RecordSet
+  Properties: {HostedZoneId: !Ref Zone, Name: api.example.com, Type: CNAME, TTL: '60',
+    SetIdentifier: west, Failover: SECONDARY, ResourceRecords: [west.example.com]}

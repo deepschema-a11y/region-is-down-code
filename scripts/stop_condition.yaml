@@ -1,0 +1,4 @@
+# stop_condition.yaml - abort an experiment when errors rise
+StopConditions:
+  - Source: aws:cloudwatch:alarm
+    Value: arn:aws:cloudwatch:us-west-2:111122223333:alarm:checkout-errors

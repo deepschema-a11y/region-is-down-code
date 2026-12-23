@@ -1,0 +1,3 @@
+# params.yaml - the values that may differ by Region
+us-east-1: {VpcCidr: 10.10.0.0/16, DesiredCount: 9, Role: primary}
+us-west-2: {VpcCidr: 10.20.0.0/16, DesiredCount: 3, Role: standby}

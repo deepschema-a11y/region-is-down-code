@@ -1,0 +1,10 @@
+# s3_replication.yaml - fragment of a CloudFormation bucket property
+ReplicationConfiguration:
+  Role: !GetAtt ReplicationRole.Arn
+  Rules:
+    - Status: Enabled
+      Priority: 1
+      Filter: {}
+      DeleteMarkerReplication: {Status: Disabled}
+      Destination:
+        Bucket: !Sub "arn:aws:s3:::${StandbyBucket}"
